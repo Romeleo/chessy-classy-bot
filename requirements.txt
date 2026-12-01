@@ -1,0 +1,5 @@
+requests
+python-chess
+cairosvg
+Pillow
+moviepy==1.0.3
