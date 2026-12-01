@@ -25,10 +25,10 @@ jobs:
       - name: Generate daily Short
         run: python generate_short.py
 
-      - name: Save video artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload Short to Google Drive
+        uses: Jumbo810/Upload_Github_Artifacts_TO_GDrive@v2.3.5
         with:
-          name: daily-chess-short
-          path: |
-            daily_short.mp4
-            metadata.json
+          target: daily_short.mp4
+          name: chess_short_${{ github.run_number }}.mp4
+          credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
+          parent_folder_id: ${{ secrets.GDRIVE_FOLDER_ID }}
