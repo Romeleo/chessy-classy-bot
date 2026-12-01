@@ -17,7 +17,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install system libs for SVG and video
-        run: sudo apt-get update && sudo apt-get install -y libcairo2 ffmpeg
+        run: sudo apt-get update && sudo-get install -y libcairo2 ffmpeg
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -25,10 +25,8 @@ jobs:
       - name: Generate daily Short
         run: python generate_short.py
 
-      - name: Upload Short to Google Drive
-        uses: Jumbo810/Upload_Github_Artifacts_TO_GDrive@v2.3.5
-        with:
-          target: daily_short.mp4
-          name: chess_short_${{ github.run_number }}.mp4
-          credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
-          parent_folder_id: ${{ secrets.GDRIVE_FOLDER_ID }}
+      - name: Send Short to Make.com
+        run: |
+          curl -f -X POST "${{ secrets.MAKE_WEBHOOK_URL }}" \
+            -F "video=@daily_short.mp4" \
+            -F "filename=chess_short_${{ github.run_number }}.mp4"
