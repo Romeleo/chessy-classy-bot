@@ -1,0 +1,34 @@
+name: Daily Chess Short
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system libs for SVG and video
+        run: sudo apt-get update && sudo apt-get install -y libcairo2 ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate daily Short
+        run: python generate_short.py
+
+      - name: Save video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-chess-short
+          path: |
+            daily_short.mp4
+            metadata.json
